@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SAANJHYA — The Print Table | Hand Block Printed Clothing, India</title>
+  <meta name="description" content="SAANJHYA — hand block printed clothing made in India. Walk the artisan print table from raw cloth and carved wooden blocks to Vol. 01 — The Lemon Edit.">
+  <style>
+    @font-face {
+      font-family: 'Anton';
+      src: url('Anton-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('PlusJakartaSans.ttf') format('truetype');
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Instrument Serif';
+      src: url('InstrumentSerif-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Instrument Serif';
+      src: url('InstrumentSerif-Italic.ttf') format('truetype');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      --ground: #EFE6D4;
+      --card: #FFFFFF;
+      --blush: #F2D7E0;
+      --ink: #121210;
+      --pink: #E84393;
+      --sage: #7C8B6F;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--ground);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--ground);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--pink);
+      outline-offset: 3px;
+    }
+
+    /* =========================================================================
+       SHELL: HEADER, MENU SHEET, PROGRESS RAIL
+       ========================================================================= */
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(56px + env(safe-area-inset-top, 0px));
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-left: max(18px, env(safe-area-inset-left, 0px));
+      padding-right: max(18px, env(safe-area-inset-right, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      pointer-events: auto;
+      min-height: 44px;
+    }
+
+    .brand-disc {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Anton', sans-serif;
+      font-size: 18px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .menu-btn {
+      pointer-events: auto;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-btn-ring {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      background: rgba(239, 230, 212, 0.72);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+
+    .menu-btn:hover .menu-btn-ring {
+      background: var(--card);
+    }
+
+    .menu-btn:active .menu-btn-ring {
+      transform: scale(0.95);
+    }
+
+    .menu-sheet {
+      position: fixed;
+      top: calc(62px + env(safe-area-inset-top, 0px));
+      right: max(18px, env(safe-area-inset-right, 0px));
+      width: min(260px, calc(100vw - 36px));
+      background: var(--card);
+      border: 1px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 6px 6px 0 rgba(18, 18, 16, 0.9);
+      padding: 8px;
+      z-index: 50;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+      transform-origin: top right;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+    }
+
+    .menu-sheet.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .menu-link:hover {
+      background: var(--ground);
+    }
+
+    .menu-link-order {
+      color: var(--pink);
+    }
+
+    .progress-rail {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 40;
+      padding: 6px 10px;
+    }
+
+    @media (min-width: 1024px) {
+      .progress-rail {
+        left: max(24px, env(safe-area-inset-left, 0px));
+        bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+        transform: none;
+        padding: 4px 0;
+      }
+    }
+
+    .progress-dot {
+      padding: 0;
+      border: none;
+      background: transparent;
+      min-width: 18px;
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress-dot::before {
+      content: '';
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(18, 18, 16, 0.30);
+      transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
+    }
+
+    .progress-dot.is-active::before {
+      width: 22px;
+      background: var(--pink);
+    }
+
+    /* =========================================================================
+       SCROLLY STAGE & CANVAS
+       ========================================================================= */
+
+    .scrolly {
+      position: relative;
+      height: 560vh;
+      width: 100%;
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .canvas {
+      position: relative;
+      width: 100%;
+      height: 600vh;
+      background-color: var(--ground);
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent 0,
+        transparent 159px,
+        rgba(18, 18, 16, 0.035) 159px,
+        rgba(18, 18, 16, 0.035) 160px
+      );
+      will-change: transform;
+    }
+
+    @media (min-width: 1024px) {
+      .canvas {
+        width: 600vw;
+        height: 100%;
+        background-image: repeating-linear-gradient(
+          90deg,
+          transparent 0,
+          transparent 159px,
+          rgba(18, 18, 16, 0.035) 159px,
+          rgba(18, 18, 16, 0.035) 160px
+        );
+      }
+    }
+
+    .station {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(64px + env(safe-area-inset-top, 0px)) 16px calc(52px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .station[data-index="0"] { top: 0; }
+    .station[data-index="1"] { top: 100vh; }
+    .station[data-index="2"] { top: 200vh; }
+    .station[data-index="3"] { top: 300vh; }
+    .station[data-index="4"] { top: 400vh; }
+    .station[data-index="5"] { top: 500vh; }
+
+    @media (min-width: 1024px) {
+      .station {
+        top: 0 !important;
+        width: 100vw;
+        height: 100%;
+        padding: 64px 4vw 52px;
+      }
+
+      .station[data-index="0"] { left: 0; }
+      .station[data-index="1"] { left: 100vw; }
+      .station[data-index="2"] { left: 200vw; }
+      .station[data-index="3"] { left: 300vw; }
+      .station[data-index="4"] { left: 400vw; }
+      .station[data-index="5"] { left: 500vw; }
+    }
+
+    /* =========================================================================
+       ATOMS: PHOTO MAT & LABEL CARD
+       ========================================================================= */
+
+    .photo-mat {
+      background: var(--card);
+      padding: 10px;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 10px 12px 0 rgba(18, 18, 16, 0.85);
+      transform: rotate(var(--mat-tilt, 0deg));
+      flex-shrink: 0;
+    }
+
+    .photo-mat img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+      object-fit: cover;
+    }
+
+    .card-slot {
+      flex-shrink: 0;
+      z-index: 5;
+    }
+
+    .label-card {
+      background: var(--card);
+      border: 1px solid var(--ink);
+      border-radius: 10px;
+      padding: 14px 18px;
+      box-shadow: 6px 6px 0 rgba(18, 18, 16, 0.9);
+      width: min(84vw, 340px);
+      transform: rotate(var(--card-tilt, -1.5deg));
+      transform-origin: center center;
+    }
+
+    @media (min-width: 1024px) {
+      .label-card {
+        width: 320px;
+      }
+    }
+
+    .label-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .label-sq {
+      width: 9px;
+      height: 9px;
+      background: var(--pink);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .label-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .label-note {
+      margin: 0;
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.32;
+      color: rgba(18, 18, 16, 0.92);
+    }
+
+    @media (min-width: 1024px) {
+      .label-note {
+        font-size: 19px;
+      }
+    }
+
+    /* =========================================================================
+       S0 · HERO
+       ========================================================================= */
+
+    .hero-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .hero-stage-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 11vw;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-stage-item {
+        padding-top: clamp(72px, 11vh, 118px);
+      }
+    }
+
+    .hero-masthead-wrap {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      width: max-content;
+      max-width: 96vw;
+    }
+
+    .hero-masthead {
+      margin: 0;
+      font-family: 'Anton', sans-serif;
+      font-weight: 400;
+      font-size: 19vw;
+      line-height: 0.88;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-masthead {
+        font-size: clamp(64px, 17vw, 210px);
+      }
+    }
+
+    .hero-masthead .char {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .hero-kicker {
+      margin: 6px 0 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .hero-mat {
+      width: 86vw;
+      --mat-tilt: -1deg;
+    }
+
+    .hero-mat img {
+      aspect-ratio: 3 / 2;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-mat {
+        width: 62vw;
+      }
+
+      .hero-mat img {
+        max-height: 52vh;
+        width: 100%;
+      }
+    }
+
+    .hero-card-slot {
+      margin-top: 20px;
+    }
+
+    .scroll-cue {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      transition: opacity 320ms ease;
+    }
+
+    .scroll-cue.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scroll-cue-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .scroll-cue-track {
+      position: relative;
+      width: 64px;
+      height: 12px;
+      display: flex;
+      align-items: center;
+    }
+
+    .scroll-cue-line {
+      width: 64px;
+      height: 1px;
+      background: var(--ink);
+    }
+
+    .scroll-cue-dot {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      margin-top: -6px;
+      border-radius: 50%;
+      background: var(--pink);
+      animation: cueTravel 1600ms ease-in-out infinite alternate;
+    }
+
+    @keyframes cueTravel {
+      from { transform: translateX(0); }
+      to   { transform: translateX(52px); }
+    }
+
+    /* =========================================================================
+       S1 · S2 · S3 PHOTO + CARD LAYOUT
+       ========================================================================= */
+
+    .pair-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      width: 100%;
+    }
+
+    .station-mat {
+      width: 84vw;
+    }
+
+    .station-mat img {
+      aspect-ratio: 1 / 1;
+    }
+
+    @media (min-width: 1024px) {
+      .pair-layout {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 36px;
+      }
+
+      .station-mat {
+        width: 44vw;
+        max-width: 64vh;
+      }
+
+      .station-mat img {
+        max-height: 64vh;
+      }
+    }
+
+    /* =========================================================================
+       S4 · THE COLLECTION
+       ========================================================================= */
+
+    .collection-mat {
+      width: 92vw;
+      height: 88vh;
+      height: 88dvh;
+      background: var(--blush);
+      border: 1px solid var(--ink);
+      border-radius: 18px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      .collection-mat {
+        width: 92vw;
+        height: 84vh;
+        height: 84dvh;
+        padding: 28px 3vw;
+        justify-content: center;
+        gap: 24px;
+      }
+    }
+
+    .collection-head {
+      flex-shrink: 0;
+    }
+
+    .collection-title {
+      margin: 0;
+      font-family: 'Anton', sans-serif;
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    @media (min-width: 1024px) {
+      .collection-title {
+        font-size: 40px;
+      }
+    }
+
+    .collection-sub {
+      margin: 8px 0 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .product-strip {
+      display: flex;
+      flex-direction: row;
+      gap: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 16%;
+      padding: 6px 10vw 8px;
+      margin: 0 -16px;
+      touch-action: pan-x;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      flex: 1;
+      align-items: center;
+    }
+
+    .product-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .product-card {
+      flex: 0 0 68vw;
+      scroll-snap-align: center;
+      background: var(--card);
+      border: 1px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+    }
+
+    .product-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 46vh;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .product-meta {
+      padding: 10px 2px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .product-name {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .product-sizes {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(18, 18, 16, 0.60);
+    }
+
+    .product-dm {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 44px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      align-self: flex-start;
+    }
+
+    .product-dm .arrow {
+      color: var(--pink);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .product-dm:hover .arrow {
+      transform: translate(2px, -2px);
+    }
+
+    @media (min-width: 1024px) {
+      .product-strip {
+        overflow: visible;
+        scroll-snap-type: none;
+        padding: 0;
+        margin: 0;
+        gap: 0.8vw;
+        justify-content: space-between;
+        align-items: stretch;
+        flex: 0 1 auto;
+      }
+
+      .product-card {
+        flex: 0 0 16.5vw;
+        width: 16.5vw;
+        scroll-snap-align: none;
+      }
+
+      .product-card img {
+        max-height: 46vh;
+      }
+
+      .product-dm {
+        min-height: 32px;
+        margin-top: 2px;
+      }
+    }
+
+    /* =========================================================================
+       S5 · THE FINISH
+       ========================================================================= */
+
+    .finish-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .finish-mat {
+      width: 84vw;
+      --mat-tilt: -1.5deg;
+    }
+
+    .finish-mat img {
+      aspect-ratio: 4 / 5;
+      max-height: 41vh;
+    }
+
+    .finish-card {
+      background: var(--card);
+      border: 1px solid var(--ink);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 6px 6px 0 rgba(18, 18, 16, 0.9);
+      width: min(84vw, 360px);
+      transform: rotate(var(--card-tilt, 1.5deg));
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .finish-heading {
+      margin: 0;
+      font-family: 'Anton', sans-serif;
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .finish-note {
+      margin: 0;
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.32;
+      color: rgba(18, 18, 16, 0.92);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 16px 34px;
+      border-radius: 999px;
+      background: var(--pink);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-top: 4px;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.95);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .finish-sub {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: rgba(18, 18, 16, 0.60);
+    }
+
+    @media (min-width: 1024px) {
+      .finish-layout {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 44px;
+      }
+
+      .finish-mat {
+        width: 40vw;
+        max-width: 56vh;
+      }
+
+      .finish-mat img {
+        max-height: 72vh;
+      }
+
+      .finish-card {
+        width: 360px;
+        padding: 24px 26px;
+      }
+
+      .finish-heading {
+        font-size: 34px;
+      }
+
+      .finish-note {
+        font-size: 19px;
+      }
+    }
+
+    .table-footer {
+      position: static;
+      width: 100%;
+      max-width: 340px;
+      margin-top: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      line-height: 1.4;
+      text-transform: uppercase;
+      color: rgba(18, 18, 16, 0.55);
+      white-space: normal;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    @media (min-width: 1024px) {
+      .table-footer {
+        position: absolute;
+        width: auto;
+        max-width: none;
+        margin-top: 0;
+        bottom: auto;
+        left: auto;
+        right: 20px;
+        top: 50%;
+        letter-spacing: 0.2em;
+        white-space: nowrap;
+        transform: translate(50%, -50%) rotate(-90deg);
+        transform-origin: center center;
+      }
+    }
+
+    /* =========================================================================
+       FIRST-CLASS REDUCED-MOTION LAYOUT
+       ========================================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      .scrolly {
+        height: auto;
+      }
+
+      .stage {
+        position: static;
+        height: auto;
+        overflow: visible;
+      }
+
+      .canvas {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+        will-change: auto;
+        background-image: repeating-linear-gradient(
+          0deg,
+          transparent 0,
+          transparent 159px,
+          rgba(18, 18, 16, 0.035) 159px,
+          rgba(18, 18, 16, 0.035) 160px
+        );
+      }
+
+      .station {
+        position: relative;
+        top: auto !important;
+        left: auto !important;
+        width: 100%;
+        height: auto;
+        min-height: 100svh;
+        padding: 72px 20px 48px;
+      }
+
+      .label-card,
+      .finish-card {
+        opacity: 1 !important;
+        transform: rotate(var(--card-tilt, -1.5deg)) scale(1) !important;
+      }
+
+      .hero-masthead .char {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .scroll-cue-dot {
+        animation: none;
+      }
+
+      .progress-rail {
+        display: none;
+      }
+
+      .table-footer {
+        position: static;
+        transform: none;
+        margin-top: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand-link" href="#s0" data-station-target="0" aria-label="SAANJHYA — Return to start of table">
+      <span class="brand-disc" aria-hidden="true">S</span>
+      <span class="brand-name">SAANJHYA</span>
+    </a>
+
+    <button class="menu-btn" type="button" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menuSheet">
+      <span class="menu-btn-ring" aria-hidden="true">≡</span>
+    </button>
+  </header>
+
+  <nav class="menu-sheet" id="menuSheet" aria-label="Table stations">
+    <ul class="menu-list">
+      <li><a class="menu-link" href="#s1" data-station-target="1">THE CLOTH</a></li>
+      <li><a class="menu-link" href="#s2" data-station-target="2">THE BLOCKS</a></li>
+      <li><a class="menu-link" href="#s3" data-station-target="3">THE PRINTING</a></li>
+      <li><a class="menu-link" href="#s4" data-station-target="4">THE COLLECTION</a></li>
+      <li><a class="menu-link menu-link-order" href="#s5" data-station-target="5">ORDER</a></li>
+    </ul>
+  </nav>
+
+  <div class="progress-rail" aria-label="Table progress">
+    <button class="progress-dot is-active" type="button" data-station-target="0" aria-label="Station 0: Hero" aria-current="step"></button>
+    <button class="progress-dot" type="button" data-station-target="1" aria-label="Station 1: The Cloth"></button>
+    <button class="progress-dot" type="button" data-station-target="2" aria-label="Station 2: The Blocks"></button>
+    <button class="progress-dot" type="button" data-station-target="3" aria-label="Station 3: The Printing"></button>
+    <button class="progress-dot" type="button" data-station-target="4" aria-label="Station 4: The Collection"></button>
+    <button class="progress-dot" type="button" data-station-target="5" aria-label="Station 5: The Finish"></button>
+  </div>
+
+  <main class="scrolly" id="scrolly">
+    <div class="stage" id="stage">
+      <div class="canvas" id="canvas">
+
+        <!-- S0 · HERO -->
+        <section class="station" id="s0" data-index="0" aria-label="SAANJHYA Hero">
+          <div class="hero-wrap">
+            <div class="hero-stage-item">
+              <div class="hero-masthead-wrap">
+                <h1 class="hero-masthead" aria-label="SAANJHYA">
+                  <span class="char" aria-hidden="true">S</span><span class="char" aria-hidden="true">A</span><span class="char" aria-hidden="true">A</span><span class="char" aria-hidden="true">N</span><span class="char" aria-hidden="true">J</span><span class="char" aria-hidden="true">H</span><span class="char" aria-hidden="true">Y</span><span class="char" aria-hidden="true">A</span>
+                </h1>
+                <p class="hero-kicker">HAND BLOCK PRINTED · MADE IN INDIA</p>
+              </div>
+
+              <div class="photo-mat hero-mat" data-depth="-0.2">
+                <img src="hero-cloth.jpg" width="1264" height="843" fetchpriority="high" alt="Unprinted cream cotton cloth laid diagonally on the pale wooden print table with a carved wooden printing block and tailor's measuring tape">
+              </div>
+            </div>
+
+            <div class="card-slot hero-card-slot" data-depth="0.3">
+              <article class="label-card" data-card-index="0" style="--card-tilt: -1.5deg;">
+                <div class="label-head">
+                  <span class="label-sq" aria-hidden="true"></span>
+                  <span class="label-title">SAANJHYA — HAND BLOCK PRINTED</span>
+                </div>
+                <p class="label-note">Where Simplicity Meets Style.</p>
+              </article>
+            </div>
+
+            <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+              <span class="scroll-cue-text">SCROLL — WALK THE TABLE</span>
+              <span class="scroll-cue-track">
+                <span class="scroll-cue-line"></span>
+                <span class="scroll-cue-dot"></span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- S1 · THE CLOTH -->
+        <section class="station" id="s1" data-index="1" aria-label="01 — The Cloth">
+          <div class="pair-layout">
+            <div class="photo-mat station-mat" data-depth="-0.3" style="--mat-tilt: 1.5deg;">
+              <img src="st1-cloth.jpg" width="1024" height="1024" loading="lazy" alt="Folded stack of undyed cotton and linen in cream and white shades with tailor's chalk and steel scissors beside it">
+            </div>
+
+            <div class="card-slot" data-depth="0.5">
+              <article class="label-card" data-card-index="1" style="--card-tilt: 1.5deg;">
+                <div class="label-head">
+                  <span class="label-sq" aria-hidden="true"></span>
+                  <span class="label-title">01 — THE CLOTH</span>
+                </div>
+                <p class="label-note">It starts as plain cloth — undyed cotton and linen, cut on this table.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- S2 · THE BLOCKS -->
+        <section class="station" id="s2" data-index="2" aria-label="02 — The Blocks">
+          <div class="pair-layout">
+            <div class="photo-mat station-mat" data-depth="-0.25" style="--mat-tilt: -2deg;">
+              <img src="st2-blocks.jpg" width="1024" height="1024" loading="lazy" alt="Six carved wooden printing blocks in a loose row beside three small bowls of indigo blue, leaf green, and hot pink ink and an ink-stained cloth scrap">
+            </div>
+
+            <div class="card-slot" data-depth="0.45">
+              <article class="label-card" data-card-index="2" style="--card-tilt: -1.5deg;">
+                <div class="label-head">
+                  <span class="label-sq" aria-hidden="true"></span>
+                  <span class="label-title">02 — THE BLOCKS</span>
+                </div>
+                <p class="label-note">Every motif lives on a wooden block, carved by hand. One block, one colour.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- S3 · THE PRINTING -->
+        <section class="station" id="s3" data-index="3" aria-label="03 — The Printing">
+          <div class="pair-layout">
+            <div class="photo-mat station-mat" data-depth="-0.25" style="--mat-tilt: 1deg;">
+              <img src="st3-printing.jpg" width="1024" height="1024" loading="lazy" alt="Cream cloth half covered in neat rows of hand-printed yellow lemon motifs along a diagonal print boundary with a wooden block resting at the edge">
+            </div>
+
+            <div class="card-slot" data-depth="0.45">
+              <article class="label-card" data-card-index="3" style="--card-tilt: 1.5deg;">
+                <div class="label-head">
+                  <span class="label-sq" aria-hidden="true"></span>
+                  <span class="label-title">03 — THE PRINTING</span>
+                </div>
+                <p class="label-note">Stamp. Lift. Repeat. No two pieces ever print exactly alike — that's the point.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- S4 · THE COLLECTION -->
+        <section class="station" id="s4" data-index="4" aria-label="The Collection">
+          <div class="collection-mat">
+            <div class="collection-head">
+              <h2 class="collection-title">THE COLLECTION</h2>
+              <p class="collection-sub">Vol. 01 — The Lemon Edit · Five pieces, printed in small batches.</p>
+            </div>
+
+            <div class="product-strip" role="region" aria-label="Collection pieces">
+              <article class="product-card">
+                <img src="p1-lemon-shirt.jpg" width="896" height="1120" loading="lazy" alt="Lemon Print Shirt — white women's shirt with yellow lemon hand block print laid flat">
+                <div class="product-meta">
+                  <h3 class="product-name">Lemon Print Shirt</h3>
+                  <p class="product-sizes">SIZES S · M · L · XL</p>
+                  <a class="product-dm" href="https://ig.me/m/saanjhya.officialindia" target="_blank" rel="noopener noreferrer">DM TO ORDER <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+
+              <article class="product-card">
+                <img src="p2-asmani.jpg" width="896" height="1120" loading="lazy" alt="Asmani Linen Co-Ord Set — sky-blue linen top and trousers laid flat">
+                <div class="product-meta">
+                  <h3 class="product-name">Asmani Linen Co-Ord Set</h3>
+                  <p class="product-sizes">SIZES S · M · L · XL</p>
+                  <a class="product-dm" href="https://ig.me/m/saanjhya.officialindia" target="_blank" rel="noopener noreferrer">DM TO ORDER <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+
+              <article class="product-card">
+                <img src="p3-chandni.jpg" width="896" height="1120" loading="lazy" alt="Chandni White Linen Kurti — plain white linen kurti laid flat">
+                <div class="product-meta">
+                  <h3 class="product-name">Chandni White Linen Kurti</h3>
+                  <p class="product-sizes">SIZES S · M · L · XL</p>
+                  <a class="product-dm" href="https://ig.me/m/saanjhya.officialindia" target="_blank" rel="noopener noreferrer">DM TO ORDER <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+
+              <article class="product-card">
+                <img src="p4-yellow-bloom.jpg" width="896" height="1120" loading="lazy" alt="Yellow Bloom Dress — yellow floral women's dress laid flat">
+                <div class="product-meta">
+                  <h3 class="product-name">Yellow Bloom Dress</h3>
+                  <p class="product-sizes">SIZES S · M · L · XL</p>
+                  <a class="product-dm" href="https://ig.me/m/saanjhya.officialindia" target="_blank" rel="noopener noreferrer">DM TO ORDER <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+
+              <article class="product-card">
+                <img src="p5-polka.jpg" width="896" height="1120" loading="lazy" alt="Polka Dress — black one-shoulder dress with white polka dots laid flat">
+                <div class="product-meta">
+                  <h3 class="product-name">Polka Dress</h3>
+                  <p class="product-sizes">SIZES S · M · L · XL</p>
+                  <a class="product-dm" href="https://ig.me/m/saanjhya.officialindia" target="_blank" rel="noopener noreferrer">DM TO ORDER <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- S5 · THE FINISH -->
+        <section class="station" id="s5" data-index="5" aria-label="The Finish">
+          <div class="finish-layout">
+            <div class="photo-mat finish-mat" data-depth="-0.2">
+              <img src="st5-worn.jpg" width="896" height="1120" loading="lazy" alt="Young Indian woman standing at the edge of the pale wooden print table wearing the white lemon-print shirt and holding folded printed cloth">
+            </div>
+
+            <div class="card-slot" data-depth="0.35">
+              <article class="finish-card" data-card-index="5" style="--card-tilt: 1.5deg;">
+                <h2 class="finish-heading">THE FINISH</h2>
+                <p class="finish-note">Printed, pressed and ready to wear.</p>
+                <a class="cta-btn" href="https://ig.me/m/saanjhya.officialindia" target="_blank" rel="noopener noreferrer">DM TO ORDER</a>
+                <p class="finish-sub">Replies within a day · Ships across India</p>
+              </article>
+            </div>
+          </div>
+
+          <footer class="table-footer">SAANJHYA — HAND BLOCK PRINTED IN INDIA · © 2026 SAANJHYA</footer>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="gsap.min.js"></script>
+  <script src="ScrollTrigger.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const scrolly = document.getElementById('scrolly');
+      const canvas = document.getElementById('canvas');
+      const menuToggle = document.getElementById('menuToggle');
+      const menuSheet = document.getElementById('menuSheet');
+      const scrollCue = document.getElementById('scrollCue');
+      const dots = Array.from(document.querySelectorAll('.progress-dot'));
+      const depthEls = Array.from(document.querySelectorAll('[data-depth]'));
+      const cards = Array.from(document.querySelectorAll('[data-card-index]')).map(function (el) {
+        return {
+          el: el,
+          index: Number(el.getAttribute('data-card-index')),
+          tilt: el.style.getPropertyValue('--card-tilt') || '-1.5deg',
+          visible: el.getAttribute('data-card-index') === '0'
+        };
+      });
+
+      let activeTrigger = null;
+      let cueDismissed = false;
+      let lazyUnlocked = false;
+      let lastActiveZone = 0;
+
+      function unlockLazyImages() {
+        if (lazyUnlocked) return;
+        lazyUnlocked = true;
+        document.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+          img.loading = 'eager';
+        });
+      }
+
+      // Menu open/close
+      function setMenuOpen(open) {
+        menuSheet.classList.toggle('is-open', open);
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      menuToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setMenuOpen(!menuSheet.classList.contains('is-open'));
+      });
+
+      document.addEventListener('click', function (e) {
+        if (menuSheet.classList.contains('is-open') && !menuSheet.contains(e.target) && !menuToggle.contains(e.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menuSheet.classList.contains('is-open')) {
+          setMenuOpen(false);
+          menuToggle.focus();
+        }
+      });
+
+      function goToStation(index) {
+        setMenuOpen(false);
+        if (activeTrigger) {
+          const progress = index / 5;
+          const targetY = activeTrigger.start + progress * (activeTrigger.end - activeTrigger.start);
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        } else {
+          const targetEl = document.getElementById('s' + index);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'auto' });
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-station-target]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          const idx = Number(el.getAttribute('data-station-target'));
+          goToStation(idx);
+        });
+      });
+
+      // Update active progress dot
+      function setActiveDot(zoneIndex) {
+        if (zoneIndex === lastActiveZone) return;
+        lastActiveZone = zoneIndex;
+        dots.forEach(function (dot, i) {
+          const active = i === zoneIndex;
+          dot.classList.toggle('is-active', active);
+          if (active) {
+            dot.setAttribute('aria-current', 'step');
+          } else {
+            dot.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      // Label card entrance / exit based on station centre rule
+      function updateCards(progress, immediate) {
+        cards.forEach(function (card) {
+          const stationProgress = card.index / 5;
+          const shouldShow = Math.abs(progress - stationProgress) <= 0.12;
+          if (shouldShow === card.visible) return;
+          card.visible = shouldShow;
+          if (immediate) {
+            gsap.set(card.el, {
+              opacity: shouldShow ? 1 : 0,
+              scale: shouldShow ? 1 : 0.92,
+              rotation: card.tilt
+            });
+          } else {
+            gsap.to(card.el, {
+              opacity: shouldShow ? 1 : 0,
+              scale: shouldShow ? 1 : 0.92,
+              rotation: card.tilt,
+              duration: 0.45,
+              ease: 'back.out(1.7)',
+              overwrite: 'auto'
+            });
+          }
+        });
+      }
+
+      function updateParallax(progress, isDesktop) {
+        for (let i = 0; i < depthEls.length; i++) {
+          const el = depthEls[i];
+          const depth = parseFloat(el.getAttribute('data-depth')) || 0;
+          const shift = progress * depth * 26;
+          if (el.classList.contains('photo-mat')) {
+            const matTilt = el.style.getPropertyValue('--mat-tilt') || '0deg';
+            el.style.transform = isDesktop
+              ? 'translate3d(' + shift + 'px, 0, 0) rotate(' + matTilt + ')'
+              : 'translate3d(0, ' + shift + 'px, 0) rotate(' + matTilt + ')';
+          } else {
+            el.style.transform = isDesktop
+              ? 'translate3d(' + shift + 'px, 0, 0)'
+              : 'translate3d(0, ' + shift + 'px, 0)';
+          }
+        }
+      }
+
+      function onCameraUpdate(progress, isDesktop) {
+        if (progress > 0.02) {
+          unlockLazyImages();
+          if (!cueDismissed) {
+            cueDismissed = true;
+            scrollCue.classList.add('is-hidden');
+          }
+        }
+        const nearest = Math.min(5, Math.max(0, Math.round(progress * 5)));
+        setActiveDot(nearest);
+        updateCards(progress, false);
+        updateParallax(progress, isDesktop);
+      }
+
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        {
+          isDesktop: '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
+          isPhone: '(max-width: 1023px) and (prefers-reduced-motion: no-preference)',
+          reduce: '(prefers-reduced-motion: reduce)'
+        },
+        function (context) {
+          const { isDesktop, isPhone, reduce } = context.conditions;
+
+          if (reduce) {
+            activeTrigger = null;
+            gsap.set(canvas, { clearProps: 'transform' });
+            depthEls.forEach(function (el) {
+              if (el.classList.contains('photo-mat')) {
+                const matTilt = el.style.getPropertyValue('--mat-tilt') || '0deg';
+                el.style.transform = 'rotate(' + matTilt + ')';
+              } else {
+                el.style.transform = '';
+              }
+            });
+            cards.forEach(function (card) {
+              card.visible = true;
+              gsap.set(card.el, { opacity: 1, scale: 1, rotation: card.tilt });
+            });
+            gsap.set('.hero-masthead .char', { y: 0, opacity: 1 });
+            return;
+          }
+
+          // Hero masthead letter rise on load
+          gsap.fromTo(
+            '.hero-masthead .char',
+            { y: 26, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.7, stagger: 0.045, ease: 'power3.out', overwrite: 'auto' }
+          );
+
+          // Initial card visibility states (hero visible, others hidden)
+          cards.forEach(function (card) {
+            const isHero = card.index === 0;
+            card.visible = isHero;
+            gsap.set(card.el, {
+              opacity: isHero ? 1 : 0,
+              scale: isHero ? 1 : 0.92,
+              rotation: card.tilt
+            });
+          });
+
+          const tweenProps = isDesktop
+            ? { x: '-500vw', y: 0 }
+            : { x: 0, y: '-500vh' };
+
+          gsap.set(canvas, { x: 0, y: 0 });
+
+          const tween = gsap.to(canvas, {
+            x: tweenProps.x,
+            y: tweenProps.y,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: scrolly,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.5,
+              invalidateOnRefresh: true,
+              onUpdate: function (self) {
+                onCameraUpdate(self.progress, isDesktop);
+              }
+            }
+          });
+
+          activeTrigger = tween.scrollTrigger;
+          onCameraUpdate(activeTrigger.progress || 0, isDesktop);
+
+          return function () {
+            activeTrigger = null;
+          };
+        }
+      );
+    })();
+  </script>
+</body>
+</html>
